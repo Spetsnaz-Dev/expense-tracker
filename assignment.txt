@@ -1,0 +1,6 @@
+ Design and implement a backend Expense Service which any user (employee) can use to keep a record of their monthly expenses and add / tag what to reimburse from their employer. On the other side, the employer is also using the same platform and can be based out in different geography than the employee (say USA) to approve and view amounts as per their departmental budget.
+ - Department wise budget
+ - Employee will submit their reimbursement 
+ - Employer will be approving the requests made by employee if the approval amount is less than budget of the department
+ - Make backend for this by exposing the APIs. 
+ - DB schema designing with all required info for now

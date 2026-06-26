@@ -1,0 +1,405 @@
+{
+  "info": {
+    "_postman_id": "expense-service-api",
+    "name": "Expense Service API",
+    "description": "Collection for testing Expense Service backend APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Employee Endpoints",
+      "item": [
+        {
+          "name": "Add Expense",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "category_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "amount",
+                  "value": "150.50",
+                  "type": "text"
+                },
+                {
+                  "key": "currency",
+                  "value": "USD",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Hotel accommodation for conference",
+                  "type": "text"
+                },
+                {
+                  "key": "expense_date",
+                  "value": "2024-06-25",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/employees/1/expenses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "1",
+                "expenses"
+              ]
+            },
+            "description": "Create a new expense in draft status. Employee ID = 1 (John Employee)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Expenses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/employees/1/expenses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "1",
+                "expenses"
+              ]
+            },
+            "description": "Retrieve all expenses for employee 1 (John Employee)"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Expense (Draft Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/employees/1/expenses/3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "1",
+                "expenses",
+                "3"
+              ]
+            },
+            "description": "Delete an expense (only works if status is draft). Replace expense_id (3) with actual ID. Employee ID = 1"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Expenses - Employee 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/employees/2/expenses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "2",
+                "expenses"
+              ]
+            },
+            "description": "Retrieve all expenses for employee 2 (Jane Employee)"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Expense - Employee 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "category_id",
+                  "value": "2",
+                  "type": "text"
+                },
+                {
+                  "key": "amount",
+                  "value": "75.00",
+                  "type": "text"
+                },
+                {
+                  "key": "currency",
+                  "value": "EUR",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Team dinner in Berlin",
+                  "type": "text"
+                },
+                {
+                  "key": "expense_date",
+                  "value": "2024-06-26",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/employees/2/expenses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "2",
+                "expenses"
+              ]
+            },
+            "description": "Create a new expense for employee 2 (Jane Employee)"
+          },
+          "response": []
+        }
+      ],
+      "description": "Employee-related endpoints for managing expenses"
+    },
+    {
+      "name": "Manager Endpoints",
+      "item": [
+        {
+          "name": "Get Pending Reimbursement Requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/managers/3/reimbursements/pending",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "3",
+                "reimbursements",
+                "pending"
+              ]
+            },
+            "description": "Get all pending reimbursement requests for manager 3 (Mike Manager - HQ USA department)"
+          },
+          "response": []
+        },
+        {
+          "name": "Approve Reimbursement Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "approval_comments",
+                  "value": "Approved. All expenses are valid.",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/managers/3/reimbursements/1/approve",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "3",
+                "reimbursements",
+                "1",
+                "approve"
+              ]
+            },
+            "description": "Approve a reimbursement request. Manager ID = 3 (Mike Manager), Request ID = 1. This will decrement the department budget."
+          },
+          "response": []
+        },
+        {
+          "name": "Reject Reimbursement Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "rejection_reason",
+                  "value": "Missing receipt documentation for hotel charge",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/managers/3/reimbursements/1/reject",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "3",
+                "reimbursements",
+                "1",
+                "reject"
+              ]
+            },
+            "description": "Reject a reimbursement request. Manager ID = 3 (Mike Manager), Request ID = 1. Expenses will be reverted to draft status."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Pending Requests - Manager 4",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/managers/4/reimbursements/pending",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "4",
+                "reimbursements",
+                "pending"
+              ]
+            },
+            "description": "Get all pending reimbursement requests for manager 4 (Sara Manager - EU Operations department)"
+          },
+          "response": []
+        },
+        {
+          "name": "Approve Request - Manager 4",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "approval_comments",
+                  "value": "Approved",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/managers/4/reimbursements/2/approve",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "managers",
+                "4",
+                "reimbursements",
+                "2",
+                "approve"
+              ]
+            },
+            "description": "Approve reimbursement request 2 (for EU Operations). Manager ID = 4 (Sara Manager)"
+          },
+          "response": []
+        }
+      ],
+      "description": "Manager-related endpoints for reviewing and approving reimbursement requests"
+    },
+    {
+      "name": "Health & Info Endpoints",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Check if the API is healthy"
+          },
+          "response": []
+        },
+        {
+          "name": "API Root",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                ""
+              ]
+            },
+            "description": "Get API information and documentation link"
+          },
+          "response": []
+        }
+      ],
+      "description": "General endpoints for API health and information"
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}
